@@ -1,0 +1,24 @@
+name: Fuelbook
+targets:
+  Fuelbook:
+    type: application
+    platform: iOS
+    deploymentTarget: "16.0"
+    sources:
+      - path: Fuelbook.swift
+      - path: Web
+        type: folder
+        buildPhase: resources
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.obj33.fuelbook
+        TARGETED_DEVICE_FAMILY: "1"
+        SWIFT_VERSION: "5.0"
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
+        INFOPLIST_KEY_NSHealthUpdateUsageDescription: "Save your selected day's calories, protein, carbs, fat and fiber to Apple Health."
+    entitlements:
+      path: Fuelbook.entitlements
+      properties:
+        com.apple.developer.healthkit: true
