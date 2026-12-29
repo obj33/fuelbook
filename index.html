@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fuelbook · Nutrition diary</title>
+<link rel="stylesheet" href="style.css">
+<header><strong><svg viewBox="0 0 40 40" width="36" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#deff68"/><path d="M8 22h7l5-13 2 21 5-12h6" stroke="#17271e" stroke-width="3" stroke-linejoin="round" fill="none"/></svg>Fuelbook</strong><button id="goals">Edit goals</button></header>
+<main>
+<div class="row"><h1>Daily diary</h1><button class="lime" id="add">＋ Log food</button></div>
+<nav><button id="prev" aria-label="Previous day">‹</button><input aria-label="Diary date" type="date" id="date"><button id="next" aria-label="Next day">›</button><button id="today">Today</button></nav>
+<section id="overview" aria-live="polite"></section>
+<div class="grid">
+<article><div class="row"><h2>Food log</h2><small id="count"></small></div><div id="entries"></div></article>
+<article><div class="row"><h2>Last 7 days</h2><button id="csv">Export CSV ↓</button></div><small id="average"></small><div id="chart"></div><small>Tap a day to open its diary.</small></article>
+</div>
+<footer>Saved in this browser only · Net carbs = total carbs − fiber</footer>
+</main>
+<dialog><form><div class="row"><h2 id="title"></h2><button type="button" id="close" aria-label="Close">×</button></div>
+<div id="food"><label>Food name<input id="item" maxlength="70" required placeholder="e.g. Greek yogurt" pattern=".*\S.*"></label>
+<div class="pair"><label>Meal<select id="meal"><option>Breakfast</option><option>Lunch</option><option>Dinner</option><option>Snack</option></select></label>
+<label>Servings<input id="qty" type="number" min=".001" max="10000" step="any" required></label></div>
+<p>Nutrition per serving</p></div>
+<div id="fields" class="pair"></div>
+<p id="hint"></p><div class="row"><button id="remove" type="button">Delete</button><button class="lime" id="save">Save</button></div>
+</form></dialog>
+<script src="app.js"></script>
+</html>
