@@ -24,7 +24,7 @@ for (const platform of ['ios','android','browser']) {
   if(platform==='browser') {assert.match(nodes.p.textContent,/installed/);continue}
   nodes.button.onclick();
   assert.equal(sent,undefined);
-  nodes['.lime'].onclick();
+  nodes['.primary'].onclick();
   assert.deepEqual(JSON.parse(JSON.stringify(sent)),totals(day,foods,day));
   window.healthResult('denied');
   assert.equal(nodes.button.disabled,false);

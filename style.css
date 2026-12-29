@@ -1,43 +1,44 @@
+:root{color-scheme:light;--ink:#402310;--apricot:#ffb46b;accent-color:#da5c08}
 *{box-sizing:border-box}
-body{margin:auto;width:min(94%,980px);background:#f4f5ee;color:#192e25;font:16px system-ui,sans-serif}
+body{margin:auto;width:min(94%,980px);background:#fffaf5;color:var(--ink);font:16px system-ui,sans-serif}
 header,.row,nav,strong{display:flex;align-items:center;justify-content:space-between;gap:8px}
-header{padding:21px 0;border-bottom:1px solid #d8ded4}
+header{padding:21px 0;border-bottom:1px solid #ebcfba}
 strong{font-size:24px;letter-spacing:-1px}
 h1{font-size:clamp(30px,5vw,46px);letter-spacing:-.05em;margin:26px 0 18px}
 h2{font-size:20px;letter-spacing:-.6px;margin:0}
-button,input,select{border:1px solid #d8ded4;background:white;color:inherit;border-radius:12px;padding:11px;font:inherit;min-width:0}
+button,input,select{border:1px solid #ebcfba;background:white;color:inherit;border-radius:12px;padding:11px;font:inherit;min-width:0}
 button{cursor:pointer;font-weight:650;font-size:14px}
 button:hover{filter:brightness(.93)}
-.lime{background:#ddff67;border:none;padding:14px 20px;color:#17271e}
+.primary{background:var(--apricot);border:none;padding:14px 20px;color:var(--ink)}
 nav{justify-content:start;gap:5px}
 nav button{height:44px;min-width:40px}
 #prev,#next,#close{font-size:23px;padding:0 12px}
 section,.grid,.pair{display:grid;gap:16px;margin:20px 0;grid-template-columns:1.25fr 1fr}
-section{background:#152e25;color:white;padding:32px;border-radius:26px;align-items:center}
-#ring{border-radius:50%;width:194px;aspect-ratio:1;display:grid;place-items:center;background:conic-gradient(#deff68 var(--fill),#395246 0)}
-#ring div{background:#152e25;width:88%;aspect-ratio:1;border-radius:50%;display:grid;align-content:center;text-align:center}
+section{background:linear-gradient(110deg,#ffdfbe,#fff1e2);border:1px solid #ffd4ac;color:var(--ink);padding:32px;border-radius:26px;align-items:center}
+#ring{border-radius:50%;width:194px;aspect-ratio:1;display:grid;place-items:center;background:conic-gradient(#ea690f var(--fill),#ffc38e 0)}
+#ring div{background:white;width:88%;aspect-ratio:1;border-radius:50%;display:grid;align-content:center;text-align:center}
 #ring b{font-size:34px;letter-spacing:-1px}
-section small{color:#c1d1c7}
+section small{color:#6c452d}
 .energy{display:flex;align-items:center;gap:24px}
 .energy aside b{display:block;font-size:21px}
-.track{height:9px;background:#395246;border-radius:9px;margin:9px 0 20px}
+.track{height:9px;background:#ffffffdb;border-radius:9px;margin:9px 0 20px}
 .track:last-child{margin-bottom:0}
 .track div{height:100%;border-radius:9px}
-article,dialog{background:white;border-radius:22px;padding:24px;min-width:0;border:1px solid #e4e7dd}
-small,footer,p{font-size:13px;color:#607269}
+article,dialog{background:white;border-radius:22px;padding:24px;min-width:0;border:1px solid #f5dfcf}
+small,footer,p{font-size:13px;color:#755749}
 footer{text-align:center;margin:28px 0}
-.entry{width:100%;text-align:left;border:none;border-top:1px solid #eee;border-radius:0;padding:16px 0;margin-top:8px;overflow-wrap:anywhere}
+.entry{width:100%;text-align:left;border:none;border-top:1px solid #f6e7dc;border-radius:0;padding:16px 0;margin-top:8px;overflow-wrap:anywhere}
 .entry small{display:block;font-weight:400;margin-top:5px}
 .entry span:last-child{white-space:nowrap}
 #entries:empty{display:grid;place-items:center;min-height:170px}
-#entries:empty:after{content:"Log your first food for this day.";color:#607269}
+#entries:empty:after{content:"Log your first food for this day.";color:#755749}
 #csv{font-size:12px}
 #chart{display:flex;height:156px;gap:4px;margin:12px 0}
 #chart button{flex:1;padding:5px 0;display:flex;flex-direction:column;align-items:center;justify-content:end;gap:5px;border:none;font-size:11px}
-#chart i{background:#39765a;width:55%;border-radius:6px;min-height:4px}
-#chart button:last-child{background:#eff8d7}
+#chart i{background:#f98632;width:55%;border-radius:6px;min-height:4px}
+#chart button:last-child{background:#ffead5}
 dialog{width:min(94%,440px);color:inherit}
-dialog::backdrop{background:#10231fc2}
+dialog::backdrop{background:#3a1c0c80}
 label{display:block;font-size:14px;margin-top:12px}
 label input,select{width:100%;margin-top:5px;font-size:16px}
 .pair{grid-template-columns:1fr 1fr;margin:0;gap:0 10px}
@@ -50,3 +51,46 @@ section,article{padding:20px}
 #ring{width:158px}
 #ring b{font-size:28px}
 }
+#lookup h2{margin-bottom:14px}
+#searchFood{flex:1}
+#feedback:empty{display:none}
+#matches button{display:block;width:100%;text-align:left;border:none;border-radius:0;border-bottom:1px solid #f6e7dc;padding:13px 3px}
+#matches small{display:block;margin-top:4px}
+.modes{display:flex;gap:3px;background:#fff2e6;padding:4px;border-radius:14px;margin-bottom:16px}
+.modes button{flex:1;background:transparent;border:0;padding:10px 2px}
+.modes button[aria-pressed=true]{background:var(--apricot);color:var(--ink)}
+#lookup .primary{padding:13px}
+#code,#labelName,textarea{width:100%;min-width:0}
+#photos,details,#matches:not(:empty){margin-top:14px}
+textarea{font:inherit;border:1px solid #ebcfba;border-radius:12px;padding:10px;margin:8px 0}
+summary{cursor:pointer;font-size:14px}
+#feedback{color:#734217}
+#credit a{color:inherit}
+button:disabled{opacity:.6}
+#product{white-space:nowrap}
+@media(max-width:480px){#textPane .row{display:grid;grid-template-columns:1fr}#searchFood{width:100%}}
+#calcline{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:-8px 0 16px;font-size:14px}
+#openCalc{margin-left:auto;color:#97400c}
+#calculator{max-height:90dvh;overflow:auto}
+#calculator p{line-height:1.45}
+#calculator select{font-size:16px}
+#calculator label{min-width:0}
+#calculator [hidden]{display:none}
+#dismissCalc{font-size:24px;padding:3px 11px}
+.heightPair{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+#calculate,#useTarget,#calcFromGoals{margin-top:15px;width:100%}
+#calcError{color:#9b291d}
+#recommendation{padding:18px;background:#ffead5;color:var(--ink);border-radius:18px;margin-top:12px}
+#recommendation small,#recommendation p{color:#66412a}
+#targetKcal{font-size:34px;color:#9c3e00}
+#profile details a{color:inherit}
+#profile details{margin-bottom:6px}
+
+:focus-visible{outline:3px solid #ad4706;outline-offset:3px}
+::selection{color:var(--ink);background:#ffcf9d}
+#ring b{color:#963900}
+#ring div{box-shadow:0 2px 10px #bb561112}
+article{box-shadow:0 4px 18px #b6591007}
+#openCalc{background:#fff;border-color:#ffc190}
+#chart button:last-child i{background:#dd600e}
+#matches button:hover,.entry:hover{background:#fff6ed;filter:none}

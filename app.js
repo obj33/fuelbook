@@ -5,7 +5,7 @@ const form = document.querySelector('form');
 const key = 'fuelbook.v1';
 const fmt = n => n.toLocaleString('en-US',{maximumFractionDigits:1});
 const labels = ['Calories', 'Protein', 'Net carbs', 'Fat'];
-const colors = ['#deff68','#95d6ff','#ffba81','#dfacf9'];
+const colors = ['#ffb46b','#e65d26','#ec9819','#cd5348'];
 let state = {goals:[2000,150,200,65], days:{}};
 try { state = JSON.parse(localStorage.getItem(key)) || state; }
 catch { alert('Storage unavailable. Export your diary before closing.'); }
@@ -40,7 +40,7 @@ function render() {
     <div><b>${fmt(Math.abs(left))}</b><small>kcal ${left<0?'over':'left'}</small></div></div>
     <aside><small>Consumed</small><b>${fmt(sums[0])}</b><br><small>Daily goal</small><b>${fmt(goals[0])}</b></aside></div>
     <div>${[1,2,3].map(i=>`
-      <div class="row"><b style="color:${colors[i]}">${labels[i]}</b>
+      <div class="row"><b>${labels[i]}</b>
       <span>${fmt(sums[i])} <small>/ ${fmt(goals[i])} g</small></span></div>
       <div class="track"><div style="width:${width(i)};background:${colors[i]}"></div></div>`).join('')}</div>`;
   const entries = state.days[day] || [];
@@ -86,6 +86,7 @@ let index, settings;
 function edit(i=-1, goals=false) {
   index=i;
   settings=goals;
+  $("calcFromGoals").hidden=!goals;
   const entry=state.days[$('date').value]?.[i];
   $('title').textContent=goals?'Daily goals':entry?'Edit food':'Log food';
   $('remove').hidden=!entry;

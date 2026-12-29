@@ -2,9 +2,17 @@
 
 A mobile-friendly nutrition diary with a seven-day view and an optional C++ reporting tool.
 
+## Web features
+
+- Estimate a daily calorie goal for maintaining, gaining or losing weight using US or metric measurements.
+- Search local foods by weight or use USDA FoodData Central. Barcode lookup uses Open Food Facts (ODbL). These requests go directly to the providers, subject to browser permissions and provider rate limits.
+- Read a US Nutrition Facts photo on device with Tesseract.js. Check the portion and values before saving. Third-party notices are in NOTICE.txt.
+
+The web app works as a static site at the repository root, including under a GitHub Pages project path. Use HTTPS or localhost for the scanner. Each browser and website origin keeps its own diary. No paid AI service or private API key is required.
+
 ## Start tracking
 
-Open **index.html** in a modern browser, or run `python3 -m http.server 8000` in the project directory and visit http://localhost:8000. Use the same browser and address each time for consistent storage.
+Run `python3 -m http.server 8000` in the project directory and visit http://localhost:8000. Use the same browser and address each time for consistent storage.
 
 1. Set your own daily targets under **Edit goals**. The starting numbers are examples.
 2. Choose a date and select **Log food**. Enter the nutrition label per serving and the number of servings. For a label per 100 g, use 1.5 servings for 150 g.
@@ -14,6 +22,8 @@ Open **index.html** in a modern browser, or run `python3 -m http.server 8000` in
 HTML and CSS provide the layout. JavaScript multiplies label values by serving count and calculates net carbs as total carbohydrate minus fiber. If a label already excludes fiber, enter zero in the fiber field. Calories use the entered value independently of the macro targets.
 
 Logs and goals stay in browser local storage. Clearing site data removes them. CSV exports contain daily totals only. There is no cloud sync or import.
+
+Run `node web-test.cjs` for local search, scanner, calculator and simulated provider tests.
 
 ## Weekly report
 

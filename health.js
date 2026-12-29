@@ -28,13 +28,13 @@ else (() => {
   $('csv').hidden=true;
   info.textContent='Send daily totals only. No health history is read. Send again after edits to update this day. Removing foods here leaves previous exports in Health.';
   const send=document.createElement('button');
-  send.className='lime';
+  send.className='primary';
   send.textContent='Share with '+target;
   const status=document.createElement('p');
   status.setAttribute('role','status');
   card.append(send,status);
   const review=document.createElement('dialog');
-  review.innerHTML='<h2>Review totals</h2><p></p><button>Cancel</button> <button class="lime">Allow &amp; send</button>';
+  review.innerHTML='<h2>Review totals</h2><p></p><button>Cancel</button> <button class="primary">Allow &amp; send</button>';
   document.body.append(review);
   review.querySelector('button').onclick=()=>review.close();
   let pending;
@@ -51,7 +51,7 @@ else (() => {
     send.disabled=false;
     status.textContent=({ok:'Sent '+pending.day+' to '+target+'.',denied:'Allow nutrition writes in '+target+' settings and try again.',missing:target+' is unavailable. Check installation and updates.'})[code]||'Could not send. Check permissions and retry.';
   };
-  review.querySelector('.lime').onclick=()=>{
+  review.querySelector('.primary').onclick=()=>{
     review.close();
     send.disabled=true;
     status.textContent='Waiting for '+target+'…';

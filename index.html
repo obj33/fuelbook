@@ -1,14 +1,43 @@
 <!doctype html>
 <html lang="en">
 <meta charset="utf-8">
+<meta name="theme-color" content="#fffaf5">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Fuelbook · Nutrition diary</title>
 <link rel="stylesheet" href="style.css">
-<header><strong><svg viewBox="0 0 40 40" width="36" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#deff68"/><path d="M8 22h7l5-13 2 21 5-12h6" stroke="#17271e" stroke-width="3" stroke-linejoin="round" fill="none"/></svg>Fuelbook</strong><button id="goals">Edit goals</button></header>
+<header><strong><svg viewBox="0 0 40 40" width="36" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#ffb46b"/><path d="M8 22h7l5-13 2 21 5-12h6" stroke="#502607" stroke-width="3" stroke-linejoin="round" fill="none"/></svg>Fuelbook</strong><button id="goals">Edit goals</button></header>
 <main>
-<div class="row"><h1>Daily diary</h1><button class="lime" id="add">＋ Log food</button></div>
+<div class="row"><h1>Daily diary</h1><button class="primary" id="add">＋ Log food</button></div>
 <nav><button id="prev" aria-label="Previous day">‹</button><input aria-label="Diary date" type="date" id="date"><button id="next" aria-label="Next day">›</button><button id="today">Today</button></nav>
 <section id="overview" aria-live="polite"></section>
+<div id="calcline"><span id="goalReceipt" role="status"></span><button id="openCalc">Calculate my calorie goal ↗</button></div>
+<article id="lookup">
+<h2>Find a food</h2>
+<div class="modes" role="group" aria-label="Entry method">
+<button aria-pressed="true" id="foods">Search</button><button id="bars" aria-pressed="false">Barcode</button><button id="labelScan" aria-pressed="false">Scan label</button>
+</div>
+<div id="textPane">
+<div class="row"><input id="searchFood" type="search" maxlength="120" placeholder="Try 250 g cooked chicken" aria-label="Food name and weight"><button class="primary" id="usda">USDA search</button></div>
+<p>Local results appear as you type. USDA search sends the food name to FoodData Central.</p>
+</div>
+<div id="barPane" hidden>
+<p>Photograph the whole barcode straight on or enter the digits. Only the number goes to Open Food Facts.</p>
+<div class="row"><input id="code" inputmode="numeric" maxlength="18" placeholder="Barcode number" aria-label="Barcode number"><button id="product">Look up</button></div>
+</div>
+<div id="labelPane" hidden>
+<p>Use a close, straight photo of one column of a US Nutrition Facts label. Include calories through protein. Photos stay on your device.</p>
+<input id="labelName" maxlength="70" placeholder="Food name (optional)" aria-label="Food name for label">
+</div>
+<div id="photos" hidden>
+<button class="primary" id="camera">Take photo</button> <button id="pick">Choose photo</button>
+<input type="file" hidden id="live" accept="image/*" capture="environment">
+<input type="file" hidden id="gallery" accept="image/*">
+</div>
+<details id="pastePanel" hidden><summary>Paste label text instead</summary><textarea rows="6" placeholder="Calories 160&#10;Total Fat 6g" aria-label="Nutrition Facts text"></textarea><button id="parse">Read text</button></details>
+<p id="feedback" role="status"></p>
+<div id="matches"></div>
+<small id="credit" hidden>Product data from <a href="https://world.openfoodfacts.org/" rel="noreferrer" target="_blank">Open Food Facts</a> (ODbL). Verify against the package.</small>
+</article>
 <div class="grid">
 <article><div class="row"><h2>Food log</h2><small id="count"></small></div><div id="entries"></div></article>
 <article><div class="row"><h2>Last 7 days</h2><button id="csv">Export CSV ↓</button></div><small id="average"></small><div id="chart"></div><small>Tap a day to open its diary.</small></article>
@@ -20,9 +49,50 @@
 <div class="pair"><label>Meal<select id="meal"><option>Breakfast</option><option>Lunch</option><option>Dinner</option><option>Snack</option></select></label>
 <label>Servings<input id="qty" type="number" min=".001" max="10000" step="any" required></label></div>
 <p>Nutrition per serving</p></div>
+<button type="button" id="calcFromGoals" hidden>Calculate my calorie goal ↗</button>
 <div id="fields" class="pair"></div>
-<p id="hint"></p><div class="row"><button id="remove" type="button">Delete</button><button class="lime" id="save">Save</button></div>
+<p id="hint"></p><div class="row"><button id="remove" type="button">Delete</button><button class="primary" id="save">Save</button></div>
 </form></dialog>
+<dialog id="calculator" aria-labelledby="calc-title">
+<form id="profile" autocomplete="off">
+<div class="row"><h2 id="calc-title">Calorie calculator</h2><button type="button" id="dismissCalc" aria-label="Close calculator">×</button></div>
+<p>For adults 19 and older. Skip this calculator during pregnancy or breastfeeding. Your details stay on this device.</p>
+<div class="pair">
+<label>Gender<select id="gender" required><option value="">Select</option><option value="m">Male</option><option value="f">Female</option><option value="other">Another / prefer not to say</option></select></label>
+<label>Age (years)<input id="years" type="number" min="19" max="110" inputmode="numeric" required></label>
+</div>
+<label id="formulaRow" hidden>Equation for this estimate<select id="formula" disabled required><option value="">Select</option><option value="m">Male equation</option><option value="f">Female equation</option></select></label>
+<label>Units<select id="units"><option value="us">Feet, inches and pounds</option><option value="metric">Centimeters and kilograms</option></select></label>
+<div class="pair">
+<div id="feetRow" class="heightPair"><label>Feet<input id="feet" type="number" min="3" max="8" required inputmode="numeric"></label><label>Inches<input id="inches" type="number" min="0" max="11.99" step="any" value="0" required inputmode="decimal"></label></div>
+<label id="cmRow" hidden>Height (cm)<input id="cm" type="number" min="100" max="250" step="any" required disabled inputmode="decimal"></label>
+<label>Weight (<span id="weightUnit">lb</span>)<input id="bodyWeight" type="number" min="1" max="1103" step="any" required inputmode="decimal"></label>
+</div>
+<label>Usual daily activity<select id="activity" required>
+<option value="">Include work and exercise</option>
+<option value="0">Inactive · mostly sitting</option>
+<option value="1">Low active · regular walks</option>
+<option value="2">Active · frequent exercise or active job</option>
+<option value="3">Very active · intense training or heavy labor</option>
+</select></label>
+<label>Weight goal<select id="direction" required><option value="">Choose a goal</option><option value="lose">Lose weight</option><option value="maintain">Maintain weight</option><option value="gain">Gain weight</option></select></label>
+<button class="primary" id="calculate">Calculate daily calories</button>
+<p id="calcError" role="alert"></p>
+<div id="recommendation" hidden aria-live="polite">
+<small>Suggested daily goal</small>
+<div><b id="targetKcal"></b> kcal</div>
+<p id="explanation"></p>
+<p>This is a starting estimate. Check your weight trend over several weeks. Applying changes calories for all dates and keeps your macro goals.</p>
+<button type="button" id="useTarget" class="primary">Apply calorie goal</button>
+</div>
+<details><summary>How this estimate works</summary>
+<p>The <a href="https://www.canada.ca/en/health-canada/services/food-nutrition/healthy-eating/dietary-reference-intakes/tables/equations-estimate-energy-requirement.html" target="_blank" rel="noreferrer">Health Canada adult energy equations</a> use male or female coefficients. You can choose an equation separately by selecting “Another / prefer not to say”.</p>
+<p>Fuelbook rounds maintenance to the nearest 10 kcal and subtracts 300 for loss or adds 300 for gain. For a medical condition, eating disorder history or unintended weight change, ask a clinician for an individual target.</p></details>
+</form>
+</dialog>
 <script src="app.js"></script>
+<script src="calories.js"></script>
 <script src="health.js"></script>
+<script src="scanner.js"></script>
+<script src="lookup.js"></script>
 </html>
